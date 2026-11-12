@@ -50,9 +50,9 @@ const copy = {
 };
 
 const portfolioCopy = {
-  'pt-BR': { eyebrow: 'Portfólio', title: 'Algumas ideias para <em>começar.</em>', description: 'Explore algumas direções visuais e funcionais que podemos adaptar ao momento da sua empresa.', hint: 'Deslize para explorar', items: [['Excel inteligente', 'Dashboards simples para transformar números dispersos em decisões claras.', 'Explorar solução'], ['Dashboards em Power BI', 'Indicadores visuais para acompanhar o que realmente move o negócio.', 'Ver possibilidades'], ['Landing pages', 'Páginas com personalidade para transformar atenção em ação.', 'Criar presença digital'], ['Design para redes', 'Um sistema visual consistente para a marca ser lembrada.', 'Dar forma à marca'], ['Formulários inteligentes', 'Captação e encaminhamento de leads no próximo passo certo.', 'Simplificar o fluxo']] },
-  'pt-PT': { eyebrow: 'Portefólio', title: 'Algumas ideias para <em>começar.</em>', description: 'Explore algumas direções visuais e funcionais que podemos adaptar ao momento da sua empresa.', hint: 'Deslize para explorar', items: [['Excel inteligente', 'Dashboards simples para transformar números dispersos em decisões claras.', 'Explorar solução'], ['Dashboards em Power BI', 'Indicadores visuais para acompanhar o que realmente move o negócio.', 'Ver possibilidades'], ['Landing pages', 'Páginas com personalidade para transformar atenção em ação.', 'Criar presença digital'], ['Design para redes', 'Um sistema visual consistente para a marca ser lembrada.', 'Dar forma à marca'], ['Formulários inteligentes', 'Captação e encaminhamento de leads no próximo passo certo.', 'Simplificar o fluxo']] },
-  'es-ES': { eyebrow: 'Portafolio', title: 'Algunas ideas para <em>empezar.</em>', description: 'Explora algunas direcciones visuales y funcionales que podemos adaptar al momento de tu empresa.', hint: 'Desliza para explorar', items: [['Excel inteligente', 'Dashboards simples para convertir números dispersos en decisiones claras.', 'Explorar solución'], ['Dashboards en Power BI', 'Indicadores visuales para seguir lo que realmente mueve el negocio.', 'Ver posibilidades'], ['Landing pages', 'Páginas con personalidad para convertir atención en acción.', 'Crear presencia digital'], ['Diseño para redes', 'Un sistema visual consistente para que tu marca sea recordada.', 'Dar forma a la marca'], ['Formularios inteligentes', 'Captación y envío de leads hacia el siguiente paso correcto.', 'Simplificar el flujo']] }
+  'pt-BR': { eyebrow: 'Portfólio', title: 'Projetos com <em>direção.</em>', description: 'Escolha uma direção e descubra como podemos transformar uma necessidade em solução.', hint: 'Deslize ou use as setas para explorar', items: [['E-commerce / Lojas virtuais', 'Vitrines de produtos e carrinhos de compras pensados para vender com clareza.', 'Montar a loja'], ['Páginas de captura / Landing pages', 'Páginas para salões e negócios locais converterem visitas em agendamentos.', 'Aumentar agendamentos'], ['Páginas de redirecionamento / Links', 'Um hub minimalista para concentrar e direcionar o tráfego certo.', 'Criar meu hub'], ['Excel inteligente & Dashboards', 'Planilhas estruturadas e painéis que transformam dados em decisões.', 'Organizar os dados'], ['Dashboards em Power BI & Google Maps', 'Análise de dados e geolocalização para encontrar padrões, clientes e oportunidades.', 'Ver o território']] },
+  'pt-PT': { eyebrow: 'Portefólio', title: 'Projetos com <em>direção.</em>', description: 'Escolha uma direção e descubra como podemos transformar uma necessidade em solução.', hint: 'Deslize ou use as setas para explorar', items: [['E-commerce / Lojas virtuais', 'Vitrines de produtos e carrinhos de compras pensados para vender com clareza.', 'Montar a loja'], ['Páginas de captura / Landing pages', 'Páginas para salões e negócios locais converterem visitas em marcações.', 'Aumentar marcações'], ['Páginas de redirecionamento / Links', 'Um hub minimalista para concentrar e direcionar o tráfego certo.', 'Criar o meu hub'], ['Excel inteligente & Dashboards', 'Folhas de cálculo estruturadas e painéis que transformam dados em decisões.', 'Organizar os dados'], ['Dashboards em Power BI & Google Maps', 'Análise de dados e geolocalização para encontrar padrões, clientes e oportunidades.', 'Ver o território']] },
+  'es-ES': { eyebrow: 'Portafolio', title: 'Proyectos con <em>dirección.</em>', description: 'Elige una dirección y descubre cómo podemos convertir una necesidad en una solución.', hint: 'Desliza o usa las flechas para explorar', items: [['E-commerce / Tiendas online', 'Vitrinas de productos y carritos de compra pensados para vender con claridad.', 'Montar la tienda'], ['Páginas de captura / Landing pages', 'Páginas para salones y negocios locales que convierten visitas en reservas.', 'Aumentar reservas'], ['Páginas de redirección / Enlaces', 'Un hub minimalista para concentrar y dirigir el tráfico adecuado.', 'Crear mi hub'], ['Excel inteligente & Dashboards', 'Hojas de cálculo estructuradas y paneles que convierten datos en decisiones.', 'Organizar los datos'], ['Dashboards en Power BI & Google Maps', 'Análisis de datos y geolocalización para encontrar patrones, clientes y oportunidades.', 'Ver el territorio']] }
 };
 
 const requestedLocale = new URLSearchParams(window.location.search).get('lang');
@@ -174,15 +174,15 @@ function renderLanguage() {
     card.querySelector('.service-link').childNodes[0].textContent = `${service[2]} `;
   });
   const portfolio = portfolioCopy[locale];
-  document.querySelector('#portfolio .eyebrow').lastChild.textContent = ` ${portfolio.eyebrow}`;
-  document.querySelector('#portfolio h2').innerHTML = portfolio.title;
-  document.querySelector('#portfolio .section-heading-row > p').textContent = portfolio.description;
-  document.querySelector('.portfolio-hint').innerHTML = `<span aria-hidden="true">←</span> ${portfolio.hint} <span aria-hidden="true">→</span>`;
-  document.querySelectorAll('[data-portfolio-card]').forEach((card, index) => {
+  document.querySelector('.ng-portfolio-eyebrow').textContent = `03 · ${portfolio.eyebrow}`;
+  document.querySelector('#ng-portfolio-title').innerHTML = portfolio.title;
+  document.querySelector('.ng-portfolio-heading > p').textContent = portfolio.description;
+  document.querySelector('.ng-portfolio-hint').textContent = portfolio.hint;
+  document.querySelectorAll('.ng-portfolio-card').forEach((card, index) => {
     const item = portfolio.items[index];
-    card.querySelector('[data-portfolio-title]').textContent = item[0];
-    card.querySelector('[data-portfolio-text]').textContent = item[1];
-    card.querySelector('[data-portfolio-link]').childNodes[0].textContent = `${item[2]} `;
+    card.querySelector('[data-ng-portfolio-title]').textContent = item[0];
+    card.querySelector('[data-ng-portfolio-text]').textContent = item[1];
+    card.querySelector('[data-ng-portfolio-link]').childNodes[0].textContent = `${item[2]} `;
   });
   document.querySelector('.manifesto-copy .eyebrow').lastChild.textContent = ` ${c.manifestoEyebrow}`;
   document.querySelector('.manifesto-copy h2').innerHTML = c.manifestoTitle;
@@ -225,9 +225,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-const portfolioTrack = document.querySelector('[data-portfolio-track]');
+const portfolioTrack = document.querySelector('[data-ng-portfolio-track]');
 const portfolioStep = () => Math.min(portfolioTrack?.clientWidth || 0, 410);
-document.querySelector('[data-portfolio-prev]')?.addEventListener('click', () => portfolioTrack?.scrollBy({ left: -portfolioStep(), behavior: 'smooth' }));
-document.querySelector('[data-portfolio-next]')?.addEventListener('click', () => portfolioTrack?.scrollBy({ left: portfolioStep(), behavior: 'smooth' }));
+document.querySelector('[data-ng-portfolio-prev]')?.addEventListener('click', () => portfolioTrack?.scrollBy({ left: -portfolioStep(), behavior: 'smooth' }));
+document.querySelector('[data-ng-portfolio-next]')?.addEventListener('click', () => portfolioTrack?.scrollBy({ left: portfolioStep(), behavior: 'smooth' }));
 
 renderLanguage();

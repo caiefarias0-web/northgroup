@@ -196,39 +196,41 @@
           </div>
         </section>
 
-        <section class="portfolio-section section-wrap" id="portfolio" data-reveal>
-          <div class="section-heading-row portfolio-heading">
-            <div><div class="eyebrow"><span>03</span> Portfólio</div><h2>Algumas ideias para <em>começar.</em></h2></div>
-            <p>Explore algumas direções visuais e funcionais que podemos adaptar ao momento da sua empresa.</p>
+        <section class="ng-portfolio" id="portfolio" data-reveal aria-labelledby="ng-portfolio-title">
+          <div class="ng-portfolio-heading">
+            <div><div class="ng-portfolio-eyebrow">03 · Portfólio</div><h2 id="ng-portfolio-title">Projetos com <em>direção.</em></h2></div>
+            <p>Escolha uma direção e descubra como podemos transformar uma necessidade em solução.</p>
           </div>
-          <div class="portfolio-toolbar">
-            <span class="portfolio-hint"><span aria-hidden="true">←</span> Deslize para explorar <span aria-hidden="true">→</span></span>
-            <div class="portfolio-controls" aria-label="Controles do portfólio">
-              <button type="button" class="portfolio-control" data-portfolio-prev aria-label="Ver opção anterior">←</button>
-              <button type="button" class="portfolio-control" data-portfolio-next aria-label="Ver próxima opção">→</button>
+          <div class="ng-portfolio-toolbar">
+            <span class="ng-portfolio-hint">Deslize ou use as setas para explorar</span>
+            <div class="ng-portfolio-controls" aria-label="Navegação do portfólio">
+              <button type="button" class="ng-portfolio-arrow" data-ng-portfolio-prev aria-label="Projeto anterior">←</button>
+              <button type="button" class="ng-portfolio-arrow" data-ng-portfolio-next aria-label="Próximo projeto">→</button>
             </div>
           </div>
-          <div class="portfolio-track" data-portfolio-track role="list" aria-label="Opções de portfólio">
-            <article class="portfolio-card" data-portfolio-card role="listitem">
-              <div class="portfolio-art portfolio-art-excel"><span class="portfolio-art-label">DATA / CLARITY</span><div class="portfolio-sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="portfolio-bars"><b></b><b></b><b></b><b></b></div></div>
-              <div class="portfolio-card-copy"><span class="portfolio-card-index">01 / 05 · DATA</span><h3 data-portfolio-title>Excel inteligente</h3><p data-portfolio-text>Dashboards simples para transformar números dispersos em decisões claras.</p><a href="#contacto" data-instagram data-service-key="spreadsheets" class="portfolio-link" data-portfolio-link>Explorar solução <span>↗</span></a></div>
-            </article>
-            <article class="portfolio-card" data-portfolio-card role="listitem">
-              <div class="portfolio-art portfolio-art-bi"><span class="portfolio-art-label">BI / SIGNAL</span><div class="portfolio-ring-small">BI</div><div class="portfolio-chart"><b></b><b></b><b></b><b></b></div></div>
-              <div class="portfolio-card-copy"><span class="portfolio-card-index">02 / 05 · INSIGHT</span><h3 data-portfolio-title>Dashboards em Power BI</h3><p data-portfolio-text>Indicadores visuais para acompanhar o que realmente move o negócio.</p><a href="#contacto" data-instagram data-service-key="powerbi" class="portfolio-link" data-portfolio-link>Ver possibilidades <span>↗</span></a></div>
-            </article>
-            <article class="portfolio-card" data-portfolio-card role="listitem">
-              <div class="portfolio-art portfolio-art-web"><span class="portfolio-art-label">WEB / CONVERT</span><div class="portfolio-browser"><span></span><span></span><span></span><i></i><i></i></div></div>
-              <div class="portfolio-card-copy"><span class="portfolio-card-index">03 / 05 · PRESENÇA</span><h3 data-portfolio-title>Landing pages</h3><p data-portfolio-text>Páginas com personalidade para transformar atenção em ação.</p><a href="#contacto" data-instagram data-service-key="websites" class="portfolio-link" data-portfolio-link>Criar presença digital <span>↗</span></a></div>
-            </article>
-            <article class="portfolio-card" data-portfolio-card role="listitem">
-              <div class="portfolio-art portfolio-art-social"><span class="portfolio-art-label">SOCIAL / SIGNAL</span><div class="portfolio-social-grid"><i></i><i></i><i></i><i></i></div></div>
-              <div class="portfolio-card-copy"><span class="portfolio-card-index">04 / 05 · MARCA</span><h3 data-portfolio-title>Design para redes</h3><p data-portfolio-text>Um sistema visual consistente para a marca ser lembrada.</p><a href="#contacto" data-instagram data-service-key="social" class="portfolio-link" data-portfolio-link>Dar forma à marca <span>↗</span></a></div>
-            </article>
-            <article class="portfolio-card" data-portfolio-card role="listitem">
-              <div class="portfolio-art portfolio-art-form"><span class="portfolio-art-label">FORM / FLOW</span><div class="portfolio-form"><i></i><i></i><i></i><b>↗</b></div></div>
-              <div class="portfolio-card-copy"><span class="portfolio-card-index">05 / 05 · FLUXO</span><h3 data-portfolio-title>Formulários inteligentes</h3><p data-portfolio-text>Captação e encaminhamento de leads no próximo passo certo.</p><a href="#contacto" data-instagram data-service-key="forms" class="portfolio-link" data-portfolio-link>Simplificar o fluxo <span>↗</span></a></div>
-            </article>
+          <div class="ng-portfolio-viewport">
+            <div class="ng-portfolio-track" data-ng-portfolio-track role="list" aria-label="Cinco opções de projetos e serviços">
+              <article class="ng-portfolio-card" role="listitem">
+                <div class="ng-portfolio-visual ng-portfolio-visual-shop"><span class="ng-portfolio-kicker">COMMERCE / CONVERT</span><div class="ng-portfolio-shop-window"><span></span><span></span><span></span><b>+</b><i></i><i></i><i></i></div></div>
+                <div class="ng-portfolio-copy"><span class="ng-portfolio-index">01 / 05</span><h3 data-ng-portfolio-title>E-commerce / Lojas virtuais</h3><p data-ng-portfolio-text>Vitrines de produtos e carrinhos de compras pensados para vender com clareza.</p><a href="#contacto" data-instagram data-service-key="websites" class="ng-portfolio-cta" data-ng-portfolio-link>Montar a loja <span>↗</span></a></div>
+              </article>
+              <article class="ng-portfolio-card" role="listitem">
+                <div class="ng-portfolio-visual ng-portfolio-visual-landing"><span class="ng-portfolio-kicker">LOCAL / BOOKING</span><div class="ng-portfolio-calendar"><b>AGENDE</b><i></i><i></i><i></i><strong>✓</strong></div></div>
+                <div class="ng-portfolio-copy"><span class="ng-portfolio-index">02 / 05</span><h3 data-ng-portfolio-title>Páginas de captura / Landing pages</h3><p data-ng-portfolio-text>Páginas para salões e negócios locais converterem visitas em agendamentos.</p><a href="#contacto" data-instagram data-service-key="websites" class="ng-portfolio-cta" data-ng-portfolio-link>Aumentar agendamentos <span>↗</span></a></div>
+              </article>
+              <article class="ng-portfolio-card" role="listitem">
+                <div class="ng-portfolio-visual ng-portfolio-visual-links"><span class="ng-portfolio-kicker">LINK / HUB</span><div class="ng-portfolio-link-hub"><b>NG</b><i></i><i></i><i></i><strong>↗</strong></div></div>
+                <div class="ng-portfolio-copy"><span class="ng-portfolio-index">03 / 05</span><h3 data-ng-portfolio-title>Páginas de redirecionamento / Links</h3><p data-ng-portfolio-text>Um hub minimalista para concentrar e direcionar o tráfego certo.</p><a href="#contacto" data-instagram data-service-key="forms" class="ng-portfolio-cta" data-ng-portfolio-link>Criar meu hub <span>↗</span></a></div>
+              </article>
+              <article class="ng-portfolio-card" role="listitem">
+                <div class="ng-portfolio-visual ng-portfolio-visual-excel"><span class="ng-portfolio-kicker">DATA / CLARITY</span><div class="ng-portfolio-brand-row"><img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Microsoft Excel" /><b>EXCEL</b></div><div class="ng-portfolio-data-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ng-portfolio-data-bars"><b></b><b></b><b></b><b></b></div></div>
+                <div class="ng-portfolio-copy"><span class="ng-portfolio-index">04 / 05</span><h3 data-ng-portfolio-title>Excel inteligente & Dashboards</h3><p data-ng-portfolio-text>Planilhas estruturadas e painéis que transformam dados em decisões.</p><a href="#contacto" data-instagram data-service-key="spreadsheets" class="ng-portfolio-cta" data-ng-portfolio-link>Organizar os dados <span>↗</span></a></div>
+              </article>
+              <article class="ng-portfolio-card" role="listitem">
+                <div class="ng-portfolio-visual ng-portfolio-visual-power"><span class="ng-portfolio-kicker">BI / LOCATION</span><div class="ng-portfolio-brand-row ng-portfolio-brand-duo"><img src="https://cdn.simpleicons.org/powerbi/f2c811" alt="Microsoft Power BI" /><img src="https://cdn.simpleicons.org/googlemaps/4285f4" alt="Google Maps" /></div><div class="ng-portfolio-map-grid"><i></i><i></i><i></i><b>✦</b></div><div class="ng-portfolio-power-bars"><b></b><b></b><b></b></div></div>
+                <div class="ng-portfolio-copy"><span class="ng-portfolio-index">05 / 05</span><h3 data-ng-portfolio-title>Dashboards em Power BI & Google Maps</h3><p data-ng-portfolio-text>Análise de dados e geolocalização para encontrar padrões, clientes e oportunidades.</p><a href="#contacto" data-instagram data-service-key="powerbi" class="ng-portfolio-cta" data-ng-portfolio-link>Ver o território <span>↗</span></a></div>
+              </article>
+            </div>
           </div>
         </section>
 
