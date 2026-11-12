@@ -47,6 +47,26 @@
       };
     </script>
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .service-visual { position: relative; }
+      .visual-logo { display: block; object-fit: contain; pointer-events: none; }
+
+      /* Excel: logo no lugar do X verde */
+      .excel-visual::after { content: none !important; display: none !important; }
+      .excel-visual .visual-logo { position: absolute; top: 10%; right: 6%; width: 60px; height: 60px; z-index: 2; }
+
+      /* Power BI: logo dentro do círculo */
+      .power-ring .visual-logo { position: static; width: 46px; height: 46px; margin: auto; }
+
+      /* Redes sociais: um logo em cada quadradinho */
+      .social-square { display: flex; align-items: center; justify-content: center; }
+      .social-square::before, .social-square::after { content: none !important; display: none !important; }
+      .social-square .visual-logo { position: static; width: 52%; height: 52%; }
+
+      /* Google Maps: logo no lugar da estrela */
+      .map-pin { display: flex; align-items: center; justify-content: center; background: transparent !important; box-shadow: none !important; }
+      .map-pin .visual-logo { position: static; width: 64px; height: 64px; }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -175,20 +195,20 @@
             </article>
             <article class="service-card excel-card" data-reveal data-delay="80">
               <div class="service-card-top"><span class="service-index">02 / 07</span><span class="service-logo service-logo-excel"><img src="/excel-svgrepo-com.svg" alt="Microsoft Excel" loading="eager" decoding="async" /></span></div>
-              <div class="service-visual excel-visual"><div class="sheet-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mini-chart"><span style="height: 35%"></span><span style="height: 55%"></span><span style="height: 48%"></span><span style="height: 78%"></span><span style="height: 94%"></span></div><span class="visual-caption">DATA / CLARITY</span></div>
+              <div class="service-visual excel-visual"><div class="sheet-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mini-chart"><span style="height: 35%"></span><span style="height: 55%"></span><span style="height: 48%"></span><span style="height: 78%"></span><span style="height: 94%"></span></div><img class="visual-logo" src="/excel-svgrepo-com.svg" alt="" aria-hidden="true" /><span class="visual-caption">DATA / CLARITY</span></div>
               <div class="service-copy"><h3>Excel inteligente <em>& dashboards</em></h3><p>Painéis financeiros e de vendas personalizados para saber onde ganha, perde e cresce.</p><a href="#contacto" data-instagram data-service-key="spreadsheets" class="service-link">Quero resolver as minhas planilhas <span>↗</span></a></div>
             </article>
             <article class="service-card" data-reveal data-delay="120">
-              <div class="service-card-top"><span class="service-index">03 / 07</span><span class="service-logo service-logo-powerbi"><img src="/powerbi-svgrepo-com.svg" alt="Microsoft Power BI" loading="eager" decoding="async" /></span></div><div class="service-visual power-visual"><div class="power-ring"><span>BI</span></div><div class="power-bars"><i></i><i></i><i></i><i></i></div></div><div class="service-copy"><h3>Dashboards em <em>Power BI</em></h3><p>Acompanhe os indicadores que realmente movem o seu negócio.</p><a href="#contacto" data-instagram data-service-key="powerbi" class="service-link">Ver possibilidades <span>↗</span></a></div>
+              <div class="service-card-top"><span class="service-index">03 / 07</span><span class="service-logo service-logo-powerbi"><img src="/powerbi-svgrepo-com.svg" alt="Microsoft Power BI" loading="eager" decoding="async" /></span></div><div class="service-visual power-visual"><div class="power-ring"><img class="visual-logo" src="/powerbi-svgrepo-com.svg" alt="" aria-hidden="true" /></div><div class="power-bars"><i></i><i></i><i></i><i></i></div></div><div class="service-copy"><h3>Dashboards em <em>Power BI</em></h3><p>Acompanhe os indicadores que realmente movem o seu negócio.</p><a href="#contacto" data-instagram data-service-key="powerbi" class="service-link">Ver possibilidades <span>↗</span></a></div>
             </article>
             <article class="service-card" data-reveal data-delay="160">
               <div class="service-card-top"><span class="service-index">04 / 07</span><span class="service-icon web-icon">⌁</span></div><div class="service-visual web-visual"><div class="browser-frame"><span></span><span></span><span></span><div></div></div><span class="visual-caption">CONVERT / MORE</span></div><div class="service-copy"><h3>Landing pages <em>& sites</em></h3><p>Páginas de alta conversão que transformam atenção em ação.</p><a href="#contacto" data-instagram data-service-key="websites" class="service-link">Criar presença digital <span>↗</span></a></div>
             </article>
             <article class="service-card" data-reveal data-delay="200">
-              <div class="service-card-top"><span class="service-index">05 / 07</span><span class="service-logo service-logo-social"><img src="/whatsapp-color-svgrepo-com.svg" alt="WhatsApp" loading="eager" decoding="async" /><img src="/instagram-color-svgrepo-com.svg" alt="Instagram" loading="eager" decoding="async" /><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn" loading="eager" decoding="async" /><img src="/facebook-svgrepo-com.svg" alt="Facebook" loading="eager" decoding="async" /></span></div><div class="service-visual social-visual"><span class="social-square one"></span><span class="social-square two"></span><span class="social-square three"></span><span class="social-square four"></span><span class="visual-caption">SOCIAL / SIGNAL</span></div><div class="service-copy"><h3>Design para <em>redes sociais</em></h3><p>Layouts consistentes para feed, stories e status que fazem a marca ser lembrada.</p><a href="#contacto" data-instagram data-service-key="social" class="service-link">Dar forma à marca <span>↗</span></a></div>
+              <div class="service-card-top"><span class="service-index">05 / 07</span><span class="service-logo service-logo-social"><img src="/whatsapp-color-svgrepo-com.svg" alt="WhatsApp" loading="eager" decoding="async" /><img src="/instagram-color-svgrepo-com.svg" alt="Instagram" loading="eager" decoding="async" /><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn" loading="eager" decoding="async" /><img src="/facebook-svgrepo-com.svg" alt="Facebook" loading="eager" decoding="async" /></span></div><div class="service-visual social-visual"><span class="social-square one"><img class="visual-logo" src="/whatsapp-color-svgrepo-com.svg" alt="" aria-hidden="true" /></span><span class="social-square two"><img class="visual-logo" src="/instagram-color-svgrepo-com.svg" alt="" aria-hidden="true" /></span><span class="social-square three"><img class="visual-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="" aria-hidden="true" /></span><span class="social-square four"><img class="visual-logo" src="/facebook-svgrepo-com.svg" alt="" aria-hidden="true" /></span><span class="visual-caption">SOCIAL / SIGNAL</span></div><div class="service-copy"><h3>Design para <em>redes sociais</em></h3><p>Layouts consistentes para feed, stories e status que fazem a marca ser lembrada.</p><a href="#contacto" data-instagram data-service-key="social" class="service-link">Dar forma à marca <span>↗</span></a></div>
             </article>
             <article class="service-card" data-reveal data-delay="240">
-              <div class="service-card-top"><span class="service-index">06 / 07</span><span class="service-logo service-logo-maps"><img src="/google-maps-platform-svgrepo-com.svg" alt="Google Maps" loading="eager" decoding="async" /></span></div><div class="service-visual map-visual"><div class="map-pin">✦</div><div class="map-lines"><i></i><i></i><i></i></div><span class="visual-caption">LOCAL / FOUND</span></div><div class="service-copy"><h3>Google <em>Meu Negócio</em></h3><p>Mais visibilidade e autoridade onde os seus clientes já estão a procurar.</p><a href="#contacto" data-instagram data-service-key="google" class="service-link">Ser encontrado <span>↗</span></a></div>
+              <div class="service-card-top"><span class="service-index">06 / 07</span><span class="service-logo service-logo-maps"><img src="/google-maps-platform-svgrepo-com.svg" alt="Google Maps" loading="eager" decoding="async" /></span></div><div class="service-visual map-visual"><div class="map-pin"><img class="visual-logo" src="/google-maps-platform-svgrepo-com.svg" alt="" aria-hidden="true" /></div><div class="map-lines"><i></i><i></i><i></i></div><span class="visual-caption">LOCAL / FOUND</span></div><div class="service-copy"><h3>Google <em>Meu Negócio</em></h3><p>Mais visibilidade e autoridade onde os seus clientes já estão a procurar.</p><a href="#contacto" data-instagram data-service-key="google" class="service-link">Ser encontrado <span>↗</span></a></div>
             </article>
             <article class="service-card" data-reveal data-delay="280">
               <div class="service-card-top"><span class="service-index">07 / 07</span><span class="service-icon form-icon">□</span></div><div class="service-visual form-visual"><div class="form-window"><span></span><span></span><span></span><i></i><i></i><i></i></div><div class="link-node">↗</div><span class="visual-caption">FORM / FLOW</span></div><div class="service-copy"><h3>Formulários Google <em>& links inteligentes</em></h3><p>Capte, organize e encaminhe cada lead para o próximo passo certo.</p><a href="#contacto" data-instagram data-service-key="forms" class="service-link">Simplificar o fluxo <span>↗</span></a></div>
