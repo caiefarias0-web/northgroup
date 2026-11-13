@@ -1,3 +1,5 @@
+import { arrowUpCircle } from './icons.js';
+
 const glyphs = {
   gear: '<path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.1 7.1 0 0 1-1.5.9l-.2 1.4h-3l-.2-1.4a7.1 7.1 0 0 1-1.5-.9l-1.3.5-1.5-2.6 1.1-.8a6.5 6.5 0 0 1 0-1.8l-1.1-.8L10 8.3l1.3.5a7.1 7.1 0 0 1 1.5-.9l.2-1.4h3l.2 1.4a7.1 7.1 0 0 1 1.5.9l1.3-.5 1.5 2.6-1.1.8a6.5 6.5 0 0 1 0 1.8Z"/>',
   bars: '<path d="M5 19V9M12 19V5M19 19v-7"/><path d="M3 19h18"/>',
@@ -106,7 +108,7 @@ export function renderHero(copy) {
           </div>
           <div class="hero-pitch">
             <p data-scene="description">${copy.description}</p>
-            <a href="#direcao" class="north-pill north-pill--cream" data-scroll-target data-scene="cta"><span>${copy.cta}</span><span class="north-pill__arrow" aria-hidden="true">↗</span></a>
+            <a href="#direcao" class="north-pill north-pill--cream" data-scroll-target data-scene="cta"><span>${copy.cta}</span>${arrowUpCircle('north-pill__arrow')}</a>
           </div>
           <a href="#direcao" class="hero-explore" data-scroll-target data-scene="explore">${copy.explore}</a>
         </div>

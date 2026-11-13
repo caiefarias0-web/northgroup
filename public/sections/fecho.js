@@ -1,3 +1,5 @@
+import { arrowUpCircle } from './icons.js';
+
 export function renderFecho(copy) {
   const cells = copy.fronts.map(([label, value]) => `
     <div class="fecho-data__cell">
@@ -13,7 +15,7 @@ export function renderFecho(copy) {
         <div class="fecho-data" data-scene-fronts>${cells}</div>
         <div class="fecho__action-row">
           <a href="#contacto" class="north-pill north-pill--ink" data-instagram data-scene="closeCta">
-            <span>${copy.closeCta}</span><span class="north-pill__arrow" aria-hidden="true">↗</span>
+            <span>${copy.closeCta}</span>${arrowUpCircle('north-pill__arrow')}
           </a>
           <p data-scene="closeText">${copy.closeText}</p>
         </div>

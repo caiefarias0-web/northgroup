@@ -1,4 +1,4 @@
-.hero-scene { position: relative; height: 200svh; min-height: 1400px; background: var(--north-bg-deep); color: var(--north-cream); }
+.hero-scene { position: relative; height: 165svh; min-height: 1160px; background: var(--north-bg-deep); color: var(--north-cream); }
 .hero-sticky { position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: clip; isolation: isolate; }
 .hero-layer-outer, .hero-layer-inner { position: absolute; inset: 0; pointer-events: none; }
 .hero-layer-outer { will-change: transform, opacity; }
@@ -79,7 +79,7 @@
   .hero-foreground .glass-module--front-two { right: 3%; }
 }
 @media (max-width: 620px) {
-  .hero-scene { height: 200svh; min-height: 1280px; }
+  .hero-scene { height: 138svh; min-height: 1120px; }
   .hero-sticky { min-height: 720px; }
   .hero-hud { top: 73px; font-size: 10.5px; line-height: 1.45; }
   .hero-hud--right { max-width: 160px; }
