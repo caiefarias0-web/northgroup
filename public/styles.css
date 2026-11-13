@@ -144,3 +144,36 @@ h1, h2, h3, p { margin: 0; }.hero h1 { max-width: 650px; margin: 25px 0 22px; fo
 @media (max-width: 900px) { .ng-object-cube { right: 3%; }.ng-object-node { right: 7%; }.ng-3d-canvas { opacity: .55; } }
 @media (max-width: 620px) { .ng-3d-canvas { inset: -4% -20%; width: 140%; height: 108%; opacity: .42; }.ng-object-orb { left: 5%; top: 10%; transform: scale(.78); }.ng-object-cube { right: -1%; top: 15%; transform: scale(.72) rotateX(55deg) rotateZ(35deg); }.ng-object-node { right: 4%; bottom: 12%; transform: scale(.76); }.service-card.ng-tilt-active { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .ng-float-object, .hero h1 { animation: none; }.ng-3d-canvas { opacity: .18; } }
+
+
+/* Hero cleanup: premium depth without unstable mobile 3D or emoji-like glyphs */
+.hero-visual { overflow: visible; }
+.hero-visual .visual-card-main { transform: rotate(-1.5deg); }
+.hero-visual .ng-float-object { opacity: .52; }
+.icon-arrow, .icon-arrow-small, .icon-down, .signal-arrow { position: relative; display: inline-block; width: 18px; height: 18px; flex: 0 0 18px; font-size: 0; }
+.icon-arrow::before, .icon-arrow-small::before { content: ''; position: absolute; width: 8px; height: 8px; top: 4px; left: 3px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.icon-arrow::after, .icon-arrow-small::after { content: ''; position: absolute; width: 12px; height: 2px; top: 8px; left: 1px; background: currentColor; transform: rotate(-45deg); transform-origin: right center; }
+.icon-arrow-small { width: 14px; height: 14px; flex-basis: 14px; }
+.icon-arrow-small::before { width: 7px; height: 7px; top: 3px; left: 2px; }.icon-arrow-small::after { width: 10px; top: 6px; left: 0; }
+.icon-down::before { content: ''; position: absolute; width: 8px; height: 8px; left: 4px; top: 1px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.icon-down::after { content: ''; position: absolute; width: 2px; height: 13px; left: 8px; top: 0; background: currentColor; }
+.icon-spark::before { content: ''; position: absolute; left: 8px; top: 2px; width: 2px; height: 24px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }.icon-spark::after { content: ''; position: absolute; left: 8px; top: 2px; width: 2px; height: 24px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); }
+.signal-arrow { color: var(--lime); width: 23px; height: 23px; flex-basis: 23px; }
+.signal-arrow::before { width: 10px; height: 10px; top: 4px; left: 4px; }
+.signal-arrow::after { width: 16px; top: 9px; left: 0; }
+@media (max-width: 620px) {
+  .hero { padding-bottom: 42px; }
+  .hero-visual { min-height: 300px; height: 300px; margin: 20px 0 0; transform: none; }
+  .hero-visual .visual-card-main { width: min(100%, 350px); padding: 20px 18px 18px; border-radius: 18px; transform: none !important; }
+  .hero-visual .visual-card-float, .hero-visual .visual-stamp, .hero-visual .ng-float-object { display: none; }
+  .hero-visual .orbit { opacity: .18; pointer-events: none; }
+  .hero-visual .orbit-one { width: 330px; height: 142px; }.hero-visual .orbit-two { width: 320px; height: 245px; }
+  .hero-visual .ng-3d-canvas { inset: 0; width: 100%; height: 100%; opacity: .2; }
+  .visual-card-main .signal-heading { margin: 25px 0 20px; font-size: 18px; }
+  .visual-card-main .bars { height: 92px; gap: 7px; }
+  .visual-card-main .growth-row { margin-top: 18px; }
+  .visual-card-main .growth-row strong { font-size: 20px; }
+  .visual-card-main .chart-labels { font-size: 7px; }
+  .hero-actions .button-primary { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ng-word { opacity: 1; transform: none; animation: none; } }
