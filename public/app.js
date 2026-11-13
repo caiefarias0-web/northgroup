@@ -1,11 +1,3 @@
-import '@fontsource-variable/archivo';
-import '@fontsource/ibm-plex-mono/400.css';
-import './styles/tokens.css';
-import './styles/base.css';
-import './styles/nav.css';
-import './styles/hero.css';
-import './styles/fecho.css';
-import './styles/legacy.css';
 import { copy, sceneCopy } from './data/content.js';
 import { renderNav } from './sections/nav.js';
 import { renderHero } from './sections/hero.js';
@@ -16,6 +8,14 @@ import { initEntrance } from './motion/entrada.js';
 import { initHud } from './motion/hud.js';
 import { initNav } from './motion/nav.js';
 import { initGrain } from './motion/grao.js';
+
+const gsapReady = new Promise((resolve) => {
+  if (window.gsap) { resolve(window.gsap); return; }
+  const script = document.createElement('script');
+  script.src = '/vendor/gsap.min.js';
+  script.onload = () => resolve(window.gsap);
+  document.head.appendChild(script);
+});
 
 const INSTAGRAM_HANDLE = 'northgroup.tech';
 const INSTAGRAM_URL = `https://ig.me/m/${INSTAGRAM_HANDLE}`;
@@ -153,7 +153,9 @@ renderSceneLanguage();
 renderLegacyLanguage();
 initStage(scene);
 initLayers(scene);
-initEntrance(scene);
-initHud(scene, currentSceneCopy);
+gsapReady.then(() => {
+  initEntrance(scene);
+  initHud(scene, currentSceneCopy);
+});
 initNav(nav, fecho);
 initGrain();

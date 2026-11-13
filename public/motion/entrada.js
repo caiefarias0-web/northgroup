@@ -1,5 +1,3 @@
-import { gsap } from 'gsap';
-
 const waitForFonts = () => {
   const fonts = document.fonts?.ready || Promise.resolve();
   return Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 3000))]);
@@ -19,7 +17,7 @@ export async function initEntrance(scene) {
     name.innerHTML = [...name.textContent].map((letter, index) => `<span class="hero-letter" style="--letter-index:${index}">${letter}</span>`).join('');
   }
   const nav = scene.closest('.site-shell')?.querySelector('.north-nav-wrap');
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => scene.classList.add('is-entered') });
+  const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => scene.classList.add('is-entered') });
   tl.set(scene, { autoAlpha: 1 })
     .fromTo(scene.querySelector('.hero-backdrop .hero-layer-inner'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4 }, 0)
     .fromTo(scene.querySelector('.hero-topography .hero-layer-inner'), { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 1.4 }, .35)
