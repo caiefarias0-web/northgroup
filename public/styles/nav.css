@@ -1,0 +1,21 @@
+.north-nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: flex; justify-content: center; pointer-events: none; }
+.north-nav { display: flex; align-items: center; justify-content: center; gap: 36px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(242,236,222,.15); border-radius: 18px; background: rgba(11,20,27,.54); box-shadow: 0 12px 32px rgba(5,12,17,.16); color: var(--north-cream); backdrop-filter: blur(14px); pointer-events: auto; transition: transform .45s ease, opacity .45s ease, background .3s ease, color .3s ease; }
+.north-nav.is-hidden { opacity: 0; transform: translateY(-18px); pointer-events: none; }
+.north-nav.is-light { background: rgba(11,20,27,.94); }
+.north-nav__links { display: flex; align-items: center; gap: 28px; }
+.north-nav__links a { position: relative; color: currentColor; font: 400 14px/1 var(--body); }
+.north-nav__links a::after { content: ''; position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: var(--north-lime); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.north-nav__links a:hover::after, .north-nav__links a:focus-visible::after { transform: scaleX(1); }
+.north-language { display: inline-flex; align-items: center; gap: 7px; padding-left: 15px; border-left: 1px solid var(--north-hairline); color: var(--north-lime); }
+.north-language span { font: 500 12px var(--mono); }
+.north-language select { appearance: none; border: 0; outline: 0; background: transparent; color: currentColor; cursor: pointer; font: 400 11px var(--mono); }
+.north-language option { color: var(--north-ink); background: var(--north-cream); }
+@media (max-width: 620px) {
+  .north-nav-wrap { top: 12px; padding: 0 16px; }
+  .north-nav { width: 100%; justify-content: space-between; gap: 12px; padding: 0 14px; border-radius: 16px; }
+  .north-nav__links { justify-content: space-between; gap: 0; flex: 1; }
+  .north-nav__links a { font-size: 12px; }
+  .north-language { padding-left: 10px; }
+  .north-language span { display: none; }
+  .north-language select { font-size: 10px; }
+}
