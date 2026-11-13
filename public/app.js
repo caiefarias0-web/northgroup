@@ -82,10 +82,12 @@ function serviceMessage(key) {
   return `Olá, vim pelo site da North Group. Quero resolver este ponto: ${serviceName}. Podem falar comigo pelo Direct?`;
 }
 async function openInstagram(message) {
-  try { await navigator.clipboard.writeText(message); } catch (error) { /* clipboard may be unavailable in embedded preview */ }
-  showToast();
   const directUrl = `${INSTAGRAM_URL}?text=${encodeURIComponent(message)}`;
-  window.open(directUrl, '_blank', 'noopener,noreferrer');
+  const popup = window.open(directUrl, '_blank', 'noopener,noreferrer');
+  let copied = false;
+  try { await navigator.clipboard.writeText(message); copied = true; } catch (error) { /* clipboard may be unavailable in embedded preview */ }
+  showToast(copied ? currentCopy().toast : (locale === 'es-ES' ? 'Abriendo Instagram…' : locale === 'pt-PT' ? 'A abrir o Instagram…' : 'Abrindo o Instagram…'));
+  if (!popup) document.querySelector('#contacto')?.scrollIntoView({ behavior: motionQuery.matches ? 'auto' : 'smooth', block: 'start' });
 }
 
 document.querySelectorAll('[data-instagram]').forEach((link) => {
@@ -135,6 +137,7 @@ function renderLanguage() {
   document.querySelector('.header-cta').childNodes[0].textContent = `${c.headerCta} `;
   document.querySelector('.hero .eyebrow').lastChild.textContent = ` ${c.heroEyebrow}`;
   document.querySelector('.hero h1').innerHTML = c.heroTitle;
+  applyKineticTitle();
   document.querySelector('.hero-lead').textContent = c.heroLead;
   document.querySelector('.hero-description').textContent = c.heroDescription;
   document.querySelector('.hero .button-primary').childNodes[0].textContent = `${c.heroCta} `;
@@ -204,8 +207,138 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(anchor.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: motionQuery.matches ? 'auto' : 'smooth', block: 'start' });
   });
 });
+
+
+/* North Group immersive layer: native Canvas keeps the static site light. */
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const immersiveCanvas = document.querySelector('.ng-3d-canvas');
+const heroVisual = document.querySelector('.hero-visual');
+
+function initImmersiveLayer() {
+  if (!immersiveCanvas || !heroVisual) return;
+  const context = immersiveCanvas.getContext('2d', { alpha: true });
+  if (!context) return;
+  let width = 0;
+  let height = 0;
+  let ratio = 1;
+  let frame = 0;
+  let lastTime = 0;
+  let scrollY = window.scrollY;
+  let targetPointer = { x: 0, y: 0 };
+  let pointer = { x: 0, y: 0 };
+  let particles = [];
+
+  const resize = () => {
+    const bounds = heroVisual.getBoundingClientRect();
+    ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(1, bounds.width);
+    height = Math.max(1, bounds.height);
+    immersiveCanvas.width = Math.floor(width * ratio);
+    immersiveCanvas.height = Math.floor(height * ratio);
+    immersiveCanvas.style.width = `${width}px`;
+    immersiveCanvas.style.height = `${height}px`;
+    const amount = window.innerWidth < 620 ? 34 : 62;
+    particles = Array.from({ length: amount }, () => ({
+      x: Math.random() * 2 - 1,
+      y: Math.random() * 2 - 1,
+      z: .18 + Math.random() * .82,
+      speed: .00004 + Math.random() * .00009,
+      size: .7 + Math.random() * 1.8
+    }));
+  };
+
+  const draw = (time) => {
+    const delta = Math.min(32, time - lastTime || 16);
+    lastTime = time;
+    pointer.x += (targetPointer.x - pointer.x) * .06;
+    pointer.y += (targetPointer.y - pointer.y) * .06;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const points = particles.map((particle) => {
+      if (!motionQuery.matches) particle.z -= particle.speed * delta;
+      if (particle.z < .12) { particle.z = 1; particle.x = Math.random() * 2 - 1; particle.y = Math.random() * 2 - 1; }
+      const perspective = 1 / particle.z;
+      return { x: width / 2 + (particle.x + pointer.x * .045) * width * .23 * perspective, y: height / 2 + (particle.y + pointer.y * .045) * height * .26 * perspective, size: particle.size * perspective * .55, alpha: Math.min(.7, .08 + perspective * .12) };
+    });
+    context.lineWidth = .65;
+    points.forEach((point, index) => {
+      points.slice(index + 1).forEach((other) => {
+        const dx = point.x - other.x;
+        const dy = point.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 86) { context.strokeStyle = `rgba(131,232,207,${(1 - distance / 86) * .18})`; context.beginPath(); context.moveTo(point.x, point.y); context.lineTo(other.x, other.y); context.stroke(); }
+      });
+      context.fillStyle = `rgba(183,243,74,${point.alpha})`;
+      context.beginPath(); context.arc(point.x, point.y, point.size, 0, Math.PI * 2); context.fill();
+    });
+    const scrollProgress = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+    heroVisual.style.setProperty('--ng-scroll', scrollProgress.toFixed(3));
+    if (!motionQuery.matches || frame < 2) frame = window.requestAnimationFrame(draw);
+  };
+
+  const onPointerMove = (event) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    targetPointer.x = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+    targetPointer.y = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+    heroVisual.style.setProperty('--ng-pointer-x', `${targetPointer.x * 12}px`);
+    heroVisual.style.setProperty('--ng-pointer-y', `${targetPointer.y * 12}px`);
+  };
+  const onPointerLeave = () => { targetPointer = { x: 0, y: 0 }; heroVisual.style.setProperty('--ng-pointer-x', '0px'); heroVisual.style.setProperty('--ng-pointer-y', '0px'); };
+  const onScroll = () => { scrollY = window.scrollY; };
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !frame) frame = window.requestAnimationFrame(draw);
+    if (!entry.isIntersecting) { window.cancelAnimationFrame(frame); frame = 0; }
+  }, { threshold: .02 });
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  visibility.observe(heroVisual);
+  heroVisual.addEventListener('pointermove', onPointerMove, { passive: true });
+  heroVisual.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', resize);
+  frame = window.requestAnimationFrame(draw);
+};
+
+function applyKineticTitle() {
+  const title = document.querySelector('.hero h1');
+  if (!title) return;
+  const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  let index = 0;
+  textNodes.forEach((node) => {
+    const fragment = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach((part) => {
+      if (!part.trim()) { fragment.appendChild(document.createTextNode(part)); return; }
+      const word = document.createElement('span');
+      word.className = 'ng-word';
+      word.style.setProperty('--word-index', index++);
+      word.textContent = part;
+      fragment.appendChild(word);
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+}
+
+function initServiceTilt() {
+  if (motionQuery.matches || window.matchMedia('(pointer: coarse)').matches) return;
+  document.querySelectorAll('.service-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width - .5) * 5;
+      const y = ((event.clientY - bounds.top) / bounds.height - .5) * -5;
+      card.classList.add('ng-tilt-active');
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-7px)`;
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; card.classList.remove('ng-tilt-active'); });
+  });
+}
+
+initImmersiveLayer();
+initServiceTilt();
 
 renderLanguage();
