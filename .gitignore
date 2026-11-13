@@ -1,0 +1,16 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+.vercel/
+.DS_Store

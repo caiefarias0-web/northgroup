@@ -7,14 +7,14 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="keywords" content="North Group, tecnologia e estratégia, automação com IA, dashboards, landing pages" />
     <meta name="description" content="North Group: tecnologia, estratégia, automação com IA, dashboards e presença digital para fazer o seu negócio crescer com clareza." />
-    <link rel="canonical" href="https://northgroup-jdt8vzvq.manus.space/" />
-    <link rel="alternate" hreflang="pt-BR" href="https://northgroup-jdt8vzvq.manus.space/?lang=pt-BR" />
-    <link rel="alternate" hreflang="pt-PT" href="https://northgroup-jdt8vzvq.manus.space/?lang=pt-PT" />
-    <link rel="alternate" hreflang="es-ES" href="https://northgroup-jdt8vzvq.manus.space/?lang=es-ES" />
-    <link rel="alternate" hreflang="x-default" href="https://northgroup-jdt8vzvq.manus.space/" />
+    <link rel="canonical" href="https://northgroup.vercel.app/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://northgroup.vercel.app/?lang=pt-BR" />
+    <link rel="alternate" hreflang="pt-PT" href="https://northgroup.vercel.app/?lang=pt-PT" />
+    <link rel="alternate" hreflang="es-ES" href="https://northgroup.vercel.app/?lang=es-ES" />
+    <link rel="alternate" hreflang="x-default" href="https://northgroup.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="North Group" />
-    <meta property="og:url" content="https://northgroup-jdt8vzvq.manus.space/" />
+    <meta property="og:url" content="https://northgroup.vercel.app/" />
     <meta property="og:title" content="North Group — Technology & Strategy" />
     <meta property="og:description" content="Tecnologia, estratégia e dados para fazer o seu negócio crescer com clareza." />
     <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519664077858300/AevRVoMVAIavsCTf.svg" />
@@ -26,119 +26,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: '#0b1220',
-              panel: '#111827',
-              lime: '#b7f34a',
-              mint: '#d9ff8c'
-            },
-            fontFamily: {
-              sans: ['Manrope', 'sans-serif'],
-              display: ['Space Grotesk', 'sans-serif'],
-              mono: ['DM Mono', 'monospace']
-            }
-          }
-        }
-      };
-    </script>
     <link rel="stylesheet" href="/styles.css" />
-    <style>
-      .service-visual { position: relative; overflow: hidden; }
-      .visual-logo { display: block; object-fit: contain; pointer-events: none; }
 
-      /* Remove decorações antigas dos cartões 2, 3, 4 e 7 */
-      .excel-visual::before, .excel-visual::after,
-      .power-visual::before, .power-visual::after,
-      .web-visual::before, .web-visual::after,
-      .form-visual::before, .form-visual::after { content: none !important; display: none !important; }
-
-      /* 2 - Excel: logo grande */
-      .ng-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
-      .ng-big-logo { width: 136px; height: 136px; object-fit: contain; filter: drop-shadow(0 14px 28px rgba(0,0,0,.35)); }
-
-      /* 3 - Power BI: dashboard */
-      .ng-bi { position: absolute; inset: 12px; background: #ffffff; border-radius: 12px; padding: 10px; color: #252423; display: flex; flex-direction: column; gap: 8px; z-index: 1; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-family: 'Manrope', sans-serif; }
-      .ng-bi-head { display: flex; align-items: center; gap: 6px; font-size: 10px; }
-      .ng-bi-head b { font-weight: 800; letter-spacing: .02em; }
-      .ng-bi-dot { width: 12px; height: 12px; border-radius: 3px; background: #F2C811; display: inline-block; }
-      .ng-bi-tabs { margin-left: auto; display: flex; gap: 4px; }
-      .ng-bi-tabs i { width: 18px; height: 5px; border-radius: 3px; background: #d2d0ce; display: block; }
-      .ng-bi-tabs i.on { background: #F2C811; }
-      .ng-bi-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-      .ng-bi-kpis div { background: #f3f2f1; border-radius: 8px; padding: 6px 8px; border-left: 3px solid #F2C811; display: flex; flex-direction: column; line-height: 1.15; }
-      .ng-bi-kpis small { font-size: 8px; color: #605e5c; }
-      .ng-bi-kpis strong { font-size: 14px; font-weight: 800; }
-      .ng-bi-kpis em { font-size: 8px; font-style: normal; color: #107c10; font-weight: 700; }
-      .ng-bi-charts { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.7fr 1fr; gap: 6px; }
-      .ng-bi-bars { background: #f3f2f1; border-radius: 8px; padding: 8px; display: flex; align-items: flex-end; gap: 5px; }
-      .ng-bi-bars i { flex: 1; background: #F2C811; border-radius: 2px 2px 0 0; display: block; }
-      .ng-bi-bars i.dark { background: #374649; }
-      .ng-bi-donut-box { background: #f3f2f1; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-      .ng-bi-donut { width: 62px; height: 62px; border-radius: 50%; background: conic-gradient(#F2C811 0 55%, #01B8AA 55% 80%, #374649 80% 100%); position: relative; }
-      .ng-bi-donut::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: #f3f2f1; }
-
-      /* 4 - Site: janela de navegador */
-      .ng-browser { position: absolute; inset: 12px; background: #ffffff; border-radius: 12px; overflow: hidden; z-index: 1; display: flex; flex-direction: column; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-family: 'Manrope', sans-serif; color: #0b1220; }
-      .ng-bar { background: #e8eaee; padding: 6px 8px; display: flex; align-items: center; gap: 4px; }
-      .ng-bar i { width: 7px; height: 7px; border-radius: 50%; background: #ff5f57; display: block; }
-      .ng-bar i:nth-child(2) { background: #febc2e; }
-      .ng-bar i:nth-child(3) { background: #28c840; }
-      .ng-url { margin-left: 6px; flex: 1; background: #fff; border-radius: 10px; padding: 2px 8px; font-size: 8px; color: #5f6368; }
-      .ng-page { flex: 1; min-height: 0; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
-      .ng-nav { display: flex; align-items: center; justify-content: space-between; font-size: 8px; font-weight: 700; }
-      .ng-nav .links { display: flex; gap: 8px; color: #5f6368; font-weight: 500; }
-      .ng-nav .cta { background: #0b1220; color: #fff; padding: 2px 7px; border-radius: 8px; font-size: 7px; }
-      .ng-hero { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; align-items: center; }
-      .ng-hero h5 { font-size: 13px; line-height: 1.15; font-weight: 800; margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; }
-      .ng-hero h5 span { color: #5aa800; }
-      .ng-hero p { font-size: 7px; color: #5f6368; margin: 0 0 6px; line-height: 1.3; }
-      .ng-btn { display: inline-block; background: #b7f34a; color: #0b1220; font-size: 8px; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
-      .ng-hero-img { height: 100%; max-height: 78px; border-radius: 8px; background: linear-gradient(135deg, #b7f34a, #1f6f5c); position: relative; }
-      .ng-hero-img::after { content: ""; position: absolute; left: 10%; bottom: 12%; width: 60%; height: 34%; border-radius: 4px; background: rgba(255,255,255,.55); }
-      .ng-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-      .ng-cards i { height: 16px; border-radius: 5px; background: #eef0f3; display: block; }
-
-      /* 5 - Redes sociais: quadrados brancos, cores unificadas */
-      .social-square { display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.95) !important; border: 1px solid rgba(255,255,255,.7) !important; box-shadow: 0 10px 24px rgba(10,5,30,.35) !important; }
-      .social-square::before, .social-square::after { content: none !important; display: none !important; }
-      .social-square .visual-logo { position: static; width: 52%; height: 52%; }
-
-      /* 6 - Google Maps */
-      .map-pin { display: flex; align-items: center; justify-content: center; background: transparent !important; box-shadow: none !important; }
-      .map-pin .visual-logo { position: static; width: 64px; height: 64px; }
-
-      /* 7 - Google Forms */
-      .form-visual { background: linear-gradient(135deg, #2a1f4d, #3d2b73) !important; }
-      .ng-gform { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 66%; background: #ffffff; border-radius: 10px; overflow: hidden; z-index: 1; box-shadow: 0 12px 30px rgba(0,0,0,.4); font-family: 'Manrope', sans-serif; color: #202124; }
-      .ng-gform-bar { height: 9px; background: #673ab7; }
-      .ng-gform-body { padding: 9px 11px 10px; display: flex; flex-direction: column; gap: 7px; }
-      .ng-gform-body strong { font-size: 12px; font-weight: 800; line-height: 1.1; }
-      .ng-gform-body small { font-size: 8px; color: #5f6368; margin-top: -4px; }
-      .ng-field label { display: block; font-size: 8px; color: #5f6368; margin-bottom: 3px; }
-      .ng-field .line { height: 1px; background: #bdc1c6; display: block; margin-top: 8px; }
-      .ng-radios p { margin: 0 0 3px; font-size: 8px; display: flex; align-items: center; gap: 5px; }
-      .ng-radios i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #5f6368; display: inline-block; position: relative; }
-      .ng-radios i.on { border-color: #673ab7; }
-      .ng-radios i.on::after { content: ""; position: absolute; inset: 1.5px; border-radius: 50%; background: #673ab7; }
-      .ng-submit { align-self: flex-start; background: #673ab7; color: #fff; font-size: 8px; font-weight: 700; padding: 3px 11px; border-radius: 5px; }
-    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "North Group",
-        "url": "https://northgroup-jdt8vzvq.manus.space/",
+        "url": "https://northgroup.vercel.app/",
         "logo": "https://files.manuscdn.com/user_upload_by_module/session_file/310519664077858300/AevRVoMVAIavsCTf.svg",
         "sameAs": ["https://www.instagram.com/northgroup.tech/"],
         "description": "Tecnologia, estratégia, automação com IA, dashboards e presença digital para empresas."
       }
     </script>
-  <link rel="manifest" href="/__manus/pwa/manifest.webmanifest" crossorigin="use-credentials" /></head>
   <body class="bg-ink text-white antialiased">
     <div class="site-shell">
       <div class="top-glow" aria-hidden="true"></div>
@@ -304,36 +204,5 @@
     </div>
     <a class="floating-instagram" data-instagram href="#contacto" aria-label="Falar com a North Group pelo Instagram"><span class="instagram-glyph">◎</span><span class="floating-label">Falar no Instagram</span></a>
     <div class="toast" data-toast role="status" aria-live="polite">A abrir o Instagram…</div>
-    <script src="/app.js" defer></script>
-  <manus-content-root></manus-content-root><script>
-			var __manus_space_editor_info = {
-			spaceId : 'Jdt8vZVqq32E2iiSEeXCNe',
-			patchList : [],
-			hideBadge : false,
-			sessionId : '2Ap9fizVEvm78y8NxUH9VQ',
-			isWebDev : true,
-			usageStatus : 'UsageStatus_Unknown',
-			};
-			var __manus__global_env = {
-				apiHost: 'https://api.manus.im',
-				host: 'https://manus.im',
-				amplitudeKey: '46ac3f9abb41dd2d17a5785e052bc6d3',
-			};
-			</script><script src="https://files.manuscdn.com/manus-space-dispatcher/spaceEditor-CDmbg89D.js" async></script><script
-			defer
-			data-domain="manus.space"
-			src="https://plausible.io/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"
-		></script>
-		<script>
-			window.plausible =
-				window.plausible ||
-				function () {
-					(window.plausible.q = window.plausible.q || []).push(arguments);
-				};
-			plausible('custom-pageview', {
-			  props: {
-    			domain: window.location.host
-  			}
-			})
-		</script><script defer nonce="821d30b8-4d6a-4a7a-8f86-97fd14e4cca6" src="https://manus-analytics.com/script.js" data-website-id="7c41c1f9-7840-4556-af57-eb4cd166cea4"></script></body>
+    <script src="/app.js" defer></script></body>
 </html>
