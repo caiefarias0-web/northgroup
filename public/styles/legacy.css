@@ -1,0 +1,6 @@
+/* O conteúdo abaixo do fecho mantém a linguagem e os componentes da landing original. */
+.site-shell > main > .marquee-wrap { position: relative; z-index: 6; }
+.site-shell > main > .diagnostic-section,
+.site-shell > main > .services-section,
+.site-shell > main > .manifesto-section,
+.site-shell > main > .final-cta { position: relative; z-index: 6; }

@@ -1,0 +1,31 @@
+.fecho { position: relative; z-index: 5; min-height: 100svh; margin-top: -45svh; padding: calc(45svh + 80px) var(--hero-gutter) 38px; background: transparent; color: var(--north-ink); }
+.fecho::before { content: ''; position: absolute; z-index: 0; top: -15svh; right: -12%; bottom: 0; left: -12%; background: var(--north-cream); border-radius: 50% 50% 0 0 / 10% 10% 0 0; }
+.fecho__inner { position: relative; z-index: 1; width: min(var(--content-width), 100%); margin: 0 auto; }
+.fecho__eyebrow { color: rgba(11,20,27,.63); font: 400 12px/1.2 var(--mono); letter-spacing: .06em; }
+.fecho__title { max-width: 780px; margin: 23px 0 65px; font: 520 clamp(2rem, 4.4vw, 4.6rem)/.94 var(--display); letter-spacing: -.045em; }
+.fecho-data { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid rgba(11,20,27,.38); border-bottom: 1px solid rgba(11,20,27,.38); }
+.fecho-data__cell { min-height: 128px; padding: 19px 17px 18px 0; border-right: 1px solid rgba(11,20,27,.22); }
+.fecho-data__cell:not(:first-child) { padding-left: 17px; }
+.fecho-data__cell:last-child { border-right: 0; }
+.fecho-data__label { display: block; margin-bottom: 25px; color: rgba(11,20,27,.58); font: 400 11px var(--mono); }
+.fecho-data__cell strong { display: block; max-width: 150px; font: 500 17px/1.08 var(--display); letter-spacing: -.025em; }
+.fecho__action-row { display: flex; align-items: center; gap: 28px; margin-top: 48px; }
+.fecho__action-row p { max-width: 330px; color: rgba(11,20,27,.68); font: 400 14px/1.35 var(--body); }
+.fecho__footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 110px; padding-top: 17px; border-top: 1px solid rgba(11,20,27,.38); color: rgba(11,20,27,.64); font: 400 11px var(--mono); }
+.fecho__footer span:nth-child(2) { color: var(--north-ink); }
+@media (max-width: 900px) {
+  .fecho { padding-top: calc(45svh + 64px); }
+  .fecho-data { grid-template-columns: repeat(2, 1fr); }
+  .fecho-data__cell:nth-child(2n) { border-right: 0; }
+  .fecho-data__cell:nth-child(n+3) { border-top: 1px solid rgba(11,20,27,.22); }
+}
+@media (max-width: 620px) {
+  .fecho { padding-right: 22px; padding-left: 22px; }
+  .fecho__title { margin-bottom: 42px; font-size: clamp(2.5rem, 12vw, 4.3rem); }
+  .fecho-data__cell { min-height: 106px; padding: 15px 12px 15px 0; }
+  .fecho-data__cell:not(:first-child) { padding-left: 12px; }
+  .fecho-data__label { margin-bottom: 18px; font-size: 10px; }
+  .fecho-data__cell strong { font-size: 15px; }
+  .fecho__action-row { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 34px; }
+  .fecho__footer { align-items: flex-start; flex-direction: column; margin-top: 70px; gap: 9px; }
+}

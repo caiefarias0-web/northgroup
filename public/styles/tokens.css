@@ -1,0 +1,36 @@
+@font-face { font-family: 'Archivo'; src: url('/fonts/archivo-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+
+:root {
+  --north-bg: #12202a;
+  --north-bg-deep: #0b141b;
+  --north-horizon: #19343c;
+  --north-ink: #0b141b;
+  --north-cream: #f2ecde;
+  --north-lime: #b8e04a;
+  --north-lime-soft: #d7f48a;
+  --north-mist: #b8ccd0;
+  --north-cyan: #85c9c3;
+  --north-glass: rgba(19, 42, 49, .47);
+  --north-glass-deep: rgba(11, 20, 27, .56);
+  --north-hairline: rgba(242, 236, 222, .18);
+  --north-hairline-lime: rgba(184, 224, 74, .4);
+  --north-shadow: rgba(5, 12, 17, .62);
+  --ink: var(--north-ink);
+  --white: var(--north-cream);
+  --muted: #9fb3b4;
+  --muted-strong: #d1d7ce;
+  --lime: var(--north-lime);
+  --mint: var(--north-lime-soft);
+  --line: var(--north-hairline);
+  --line-bright: var(--north-hairline-lime);
+  --panel: var(--north-glass);
+  --panel-solid: #162d35;
+  --display: 'Archivo', sans-serif;
+  --body: 'Archivo', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --hero-gutter: clamp(22px, 4vw, 58px);
+  --content-width: 1320px;
+  --radius: 24px;
+  --header-height: 58px;
+}
