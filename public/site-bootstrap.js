@@ -136,6 +136,19 @@ function renderLegacyLanguage() {
 function bindLanguage() {
   document.querySelector('[data-language]')?.addEventListener('change', (event) => { locale = event.target.value; localStorage.setItem(STORAGE_KEY, locale); renderSceneLanguage(); renderLegacyLanguage(); initHud(scene, currentSceneCopy); });
 }
+function initReveal() {
+  const items = document.querySelectorAll('[data-reveal]');
+  const show = (el) => el.classList.add('reveal-in');
+  if (motionQuery.matches || !('IntersectionObserver' in window)) { items.forEach(show); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    setTimeout(() => show(el), Number(el.dataset.delay || 0));
+    io.unobserve(el);
+  }), { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+  items.forEach((el) => io.observe(el));
+  setTimeout(() => items.forEach(show), 4000);
+}
 function bindAnchors() {
   document.querySelectorAll('a[href^="#"], [data-scroll-target]').forEach((anchor) => anchor.addEventListener('click', (event) => {
     const target = document.querySelector(anchor.getAttribute('href'));
@@ -149,6 +162,7 @@ bindInstagram();
 bindDiagnostic();
 bindLanguage();
 bindAnchors();
+initReveal();
 renderSceneLanguage();
 renderLegacyLanguage();
 initStage(scene);
