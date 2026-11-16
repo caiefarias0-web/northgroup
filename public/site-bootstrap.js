@@ -1,13 +1,13 @@
-import { copy, sceneCopy } from './data/content.js';
-import { renderNav } from './sections/nav.js';
-import { renderHero } from './sections/hero.js';
-import { renderFecho } from './sections/fecho.js';
-import { initLayers } from './motion/camadas.js';
-import { initStage } from './motion/palco.js';
-import { initEntrance } from './motion/entrada.js';
-import { initHud } from './motion/hud.js';
-import { initNav } from './motion/nav.js';
-import { initGrain } from './motion/grao.js';
+import { copy, sceneCopy } from './content/site-copy.js';
+import { renderNav } from './components/navigation.js';
+import { renderHero } from './components/hero-section.js';
+import { renderFecho } from './components/closing-section.js';
+import { initLayers } from './animations/layers.js';
+import { initStage } from './animations/stage.js';
+import { initEntrance } from './animations/entrance.js';
+import { initHud } from './animations/hud.js';
+import { initNav } from './animations/navigation.js';
+import { initGrain } from './animations/grain.js';
 
 const gsapReady = new Promise((resolve) => {
   if (window.gsap) { resolve(window.gsap); return; }

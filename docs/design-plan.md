@@ -14,8 +14,8 @@ Modernizar a experiência visual do site estático existente sem reconstruir a m
 ## Implementação
 
 - `public/index.html`: canvas de partículas/conexões e objetos 3D decorativos no hero; atributos de profundidade nos elementos existentes.
-- `public/styles.css`: camadas 3D, materiais translúcidos, estados de entrada, tilt visual e media queries.
-- `public/app.js`: campo de partículas em Canvas 2D, parallax de cursor/scroll, tilt nos cards de serviços, entrada cinemática e fallback `prefers-reduced-motion`.
+- `public/styles/immersive-effects.css`: camadas 3D, materiais translúcidos, estados de entrada, tilt visual e media queries.
+- `public/site-bootstrap.js`: campo de partículas em Canvas 2D, parallax de cursor/scroll, tilt nos cards de serviços, entrada cinemática e fallback `prefers-reduced-motion`.
 - Não usar Three.js/GSAP nesta versão: o site não possui bundler e os efeitos pedidos podem ser implementados com menor custo em JavaScript nativo.
 
 ## Guardrails

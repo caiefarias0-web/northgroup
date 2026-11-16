@@ -1,4 +1,4 @@
-import { arrowUpCircle } from './icons.js';
+import { arrowUpCircle } from './ui-icons.js';
 
 export function renderFecho(copy) {
   const cells = copy.fronts.map(([label, value]) => `

@@ -1,16 +1,20 @@
 # North Group — Technology & Strategy
 
-Landing page estática da North Group, agora com um hero 3D em camadas construído em SVG/CSS e motion compositor-friendly. A implementação continua sem framework: Vite serve `public/` como raiz para preservar a configuração histórica da Vercel, enquanto `vercel.json` também permite o build padrão com output em `dist/`.
+Landing page estática da North Group, construída com HTML, CSS e JavaScript modular, servida pelo Vite.
 
-## Estrutura
+## Estrutura do projeto
 
-- `public/index.html`: conteúdo existente, rotas, diagnóstico, serviços, contato via Instagram, SEO e rodapé.
-- `public/styles/`: `tokens.css`, `base.css`, `nav.css`, `hero.css`, `fecho.css` e compatibilidade legada.
-- `public/data/content.js`: textos multilíngues existentes e copy do hero/fecho.
-- `public/sections/`: nav, hero e fechamento como módulos separados.
-- `public/motion/`: camadas, palco, entrada GSAP, HUD, nav e grão de filme.
-- `scripts/visual-check.mjs`: screenshots Playwright desktop/mobile, console, overflow e pontos de saída.
-- `public/robots.txt`, `public/sitemap.xml` e `public/manus-routes.json`: mantidos.
+- `public/index.html`: página principal e conteúdo estrutural.
+- `public/site-bootstrap.js`: ponto de entrada que monta a página, idioma, diagnóstico e interações.
+- `public/content/site-copy.js`: textos e conteúdo multilíngue.
+- `public/components/`: blocos renderizados da interface (hero, navegação, fecho e ícones).
+- `public/animations/`: camadas, entrada, palco, HUD, navegação e grão visual.
+- `public/styles/`: tokens, base, navegação, hero, fecho, compatibilidade legada e efeitos imersivos.
+- `public/assets/icons/`: ícones SVG usados pelos serviços.
+- `public/fonts/`: fontes locais.
+- `public/vendor/`: dependências JavaScript distribuídas diretamente com o site.
+- `scripts/visual-check.mjs`: validação visual e de overflow com Playwright.
+- `docs/`: documentação de manutenção e plano visual.
 
 ## Desenvolvimento e validação
 
@@ -21,8 +25,4 @@ npm run build
 node scripts/visual-check.mjs
 ```
 
-O visual-check cobre 1456×840 e 390×844, espera a entrada de 5 segundos, captura os pontos 15/30/45/62/80% (desktop), 45% (mobile) e o fechamento, e falha visivelmente em erros de console ou overflow horizontal.
-
-## Deploy na Vercel
-
-O projeto pode continuar com `public` como Root Directory no projeto Vercel atual. Para uma configuração Vercel baseada na raiz do repositório, `vercel.json` usa `npm run build` e publica `dist/`. O preview é gerado automaticamente a partir da branch/PR.
+O site mantém a configuração atual da Vercel e as rotas/ficheiros SEO em `public/robots.txt`, `public/sitemap.xml` e `public/manus-routes.json`.
