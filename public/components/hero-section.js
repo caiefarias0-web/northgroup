@@ -87,6 +87,7 @@ export function renderHero(copy) {
             <circle class="compass-pulse" cx="300" cy="300" r="219" fill="none" stroke="#d7f48a" stroke-width="1.5"/>
             <g class="compass-ticks" stroke="#f2ecde" stroke-opacity=".48">${ticks()}</g>
             <g class="compass-cardinals" fill="#f2ecde" font-family="IBM Plex Mono, monospace" font-size="17" text-anchor="middle"><text x="300" y="83">N</text><text x="300" y="534">S</text><text x="520" y="306">L</text><text x="80" y="306">O</text></g>
+            <text class="compass-local-north" data-visitor-north x="300" y="38" text-anchor="middle"></text>
             <g class="compass-needle-intro"><g class="compass-needle" data-needle filter="url(#needleGlow)"><path d="M300 100 319 300 300 286 281 300Z" fill="url(#needleNorth)"/><path d="m300 500-19-200 19 14 19-14Z" fill="#6d858b" opacity=".9"/><circle cx="300" cy="300" r="13" fill="#172f38" stroke="#d7f48a" stroke-width="2"/><circle cx="300" cy="300" r="4" fill="#b8e04a"/></g></g>
             <path class="compass-reflection" d="M145 171c64-59 126-78 183-78" fill="none" stroke="#f2ecde" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
           </svg>

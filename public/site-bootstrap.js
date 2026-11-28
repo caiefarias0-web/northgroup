@@ -1,4 +1,5 @@
 import { copy, sceneCopy } from './content/site-copy.js';
+import { getVisitorNorth } from './visitor-north.js';
 import { renderNav } from './components/navigation.js';
 import { renderHero } from './components/hero-section.js';
 import { renderFecho } from './components/closing-section.js';
@@ -111,7 +112,10 @@ function renderSceneLanguage() {
   document.querySelector('[data-scene="description"]').textContent = c.description;
   document.querySelector('[data-scene="cta"] span:first-child').textContent = c.cta;
   document.querySelector('[data-scene="explore"]').textContent = c.explore;
-  document.querySelector('[data-region]').textContent = c.hudLeft[1];
+  const north = getVisitorNorth(locale);
+  document.querySelector('[data-region]').textContent = north.full;
+  document.querySelector('[data-visitor-north]').textContent = north.short.toUpperCase();
+  document.querySelector('.compass-art')?.setAttribute('aria-label', `${c.compassAlt} Norte local: ${north.short}.`);
   document.querySelector('[data-hud-right]').textContent = c.hudRight;
   document.querySelector('[data-scene="closeLabel"]').textContent = c.closeLabel;
   document.querySelector('[data-scene="closeTitle"]').innerHTML = c.closeTitle.replace(/\n/g, '<br />');
