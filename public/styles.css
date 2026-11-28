@@ -79,9 +79,11 @@ h1, h2, h3, p { margin: 0; }.hero h1 { max-width: 650px; margin: 25px 0 22px; fo
 .browser-frame div { width: 142px; height: 20px; margin: 22px auto; border-left-width: 39px; }
 .social-visual { background: linear-gradient(135deg, #4b285b, #241d44); }
 .social-visual::before { content: 'SOCIAL / CONTENT'; position: absolute; top: 13px; left: 17px; color: rgba(255,237,255,.7); font: 8px var(--mono); letter-spacing: .13em; }
-.social-square { width: 73px; height: 73px; top: 45px; }
-.social-square:after { left: 29px; top: 25px; }
-.social-square.one { left: 24px; }.social-square.two { left: 72px; top: 58px; }.social-square.three { left: 121px; top: 42px; }.social-square.four { left: 169px; top: 57px; }
+.social-square { width: 68px; height: 68px; top: 46px; transform: none; transition: transform .3s ease; }
+.social-square:after { left: 27px; top: 23px; }
+.social-square.one { left: 14px; top: 46px; }.social-square.two { left: 88px; top: 46px; }.social-square.three { left: 162px; top: 46px; }.social-square.four { left: 236px; top: 46px; }
+.social-square.one, .social-square.two, .social-square.three, .social-square.four { transform: none; }
+.service-card:hover .social-square { transform: translateY(-3px); }
 .map-visual { background: linear-gradient(135deg, #203e4a, #102731); }
 .map-visual::before { content: 'GOOGLE / BUSINESS'; position: absolute; top: 14px; left: 17px; color: rgba(224,255,250,.74); font: 8px var(--mono); letter-spacing: .12em; }
 .map-pin { top: 65px; }
@@ -94,7 +96,8 @@ h1, h2, h3, p { margin: 0; }.hero h1 { max-width: 650px; margin: 25px 0 22px; fo
   .question-text { font-size: 13px; line-height: 1.48; }
   .service-visual { height: 166px; }
   .sheet-grid { left: 7px; transform: rotate(-5deg) scale(.92); transform-origin: left center; }
-  .social-square.one { left: 11px; }.social-square.two { left: 59px; }.social-square.three { left: 108px; }.social-square.four { left: 156px; }
+  .social-square { width: 62px; height: 62px; }
+  .social-square.one { left: 10px; top: 52px; }.social-square.two { left: 80px; top: 52px; }.social-square.three { left: 150px; top: 52px; }.social-square.four { left: 220px; top: 52px; }
 }
 
 /* Official service logos in the original vertical cards */
@@ -102,9 +105,9 @@ h1, h2, h3, p { margin: 0; }.hero h1 { max-width: 650px; margin: 25px 0 22px; fo
 .service-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .service-logo-excel img, .service-logo-powerbi img, .service-logo-maps img { width: 25px; height: 25px; }
 .service-logo-social { width: auto; min-width: 34px; gap: 4px; padding: 5px 6px; }
-.service-logo-social img { width: 17px; height: 17px; }
-.service-logo-social img:first-child { width: 25px; }
-@media (max-width: 620px) { .service-logo-social { gap: 3px; padding-inline: 5px; }.service-logo-social img { width: 15px; height: 15px; }.service-logo-social img:first-child { width: 22px; } }
+.service-logo-social img { flex: 0 0 18px; width: 18px; height: 18px; }
+.service-logo-social img:first-child { flex-basis: 18px; width: 18px; }
+@media (max-width: 620px) { .service-logo-social { gap: 3px; padding-inline: 5px; }.service-logo-social img { flex-basis: 16px; width: 16px; height: 16px; }.service-logo-social img:first-child { flex-basis: 16px; width: 16px; } }
 
 
 /* Hero cleanup: premium depth without unstable mobile 3D or emoji-like glyphs */

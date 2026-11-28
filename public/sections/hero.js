@@ -72,6 +72,7 @@ export function renderHero(copy) {
             <defs>
               <radialGradient id="compassFace" cx="35%" cy="25%" r="82%"><stop offset="0" stop-color="#23444b"/><stop offset=".62" stop-color="#172f38"/><stop offset="1" stop-color="#091820"/></radialGradient>
               <linearGradient id="compassRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f48a" stop-opacity=".88"/><stop offset=".38" stop-color="#85c9c3" stop-opacity=".42"/><stop offset="1" stop-color="#f2ecde" stop-opacity=".1"/></linearGradient>
+              <linearGradient id="compassSweep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f48a" stop-opacity="0"/><stop offset=".55" stop-color="#d7f48a" stop-opacity=".9"/><stop offset="1" stop-color="#85c9c3" stop-opacity="0"/></linearGradient>
               <linearGradient id="needleNorth" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#eaf5c0"/><stop offset="1" stop-color="#b8e04a"/></linearGradient>
               <filter id="compassBlur"><feGaussianBlur stdDeviation="16"/></filter>
               <filter id="needleGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -82,9 +83,11 @@ export function renderHero(copy) {
             <circle class="compass-ring compass-ring--second" cx="300" cy="300" r="232" fill="none" stroke="#85c9c3" stroke-opacity=".26" stroke-width="1"/>
             <circle class="compass-ring compass-ring--inner" cx="300" cy="300" r="196" fill="none" stroke="#f2ecde" stroke-opacity=".22" stroke-width="1"/>
             <circle cx="300" cy="300" r="172" fill="none" stroke="#b8e04a" stroke-opacity=".11" stroke-width="1" stroke-dasharray="2 13"/>
+            <g class="compass-sweep-group"><path class="compass-sweep" d="M300 300 300 52A248 248 0 0 1 533 215Z" fill="url(#compassSweep)"/></g>
+            <circle class="compass-pulse" cx="300" cy="300" r="219" fill="none" stroke="#d7f48a" stroke-width="1.5"/>
             <g class="compass-ticks" stroke="#f2ecde" stroke-opacity=".48">${ticks()}</g>
             <g class="compass-cardinals" fill="#f2ecde" font-family="IBM Plex Mono, monospace" font-size="17" text-anchor="middle"><text x="300" y="83">N</text><text x="300" y="534">S</text><text x="520" y="306">L</text><text x="80" y="306">O</text></g>
-            <g class="compass-needle" data-needle filter="url(#needleGlow)"><path d="M300 100 319 300 300 286 281 300Z" fill="url(#needleNorth)"/><path d="m300 500-19-200 19 14 19-14Z" fill="#6d858b" opacity=".9"/><circle cx="300" cy="300" r="13" fill="#172f38" stroke="#d7f48a" stroke-width="2"/><circle cx="300" cy="300" r="4" fill="#b8e04a"/></g>
+            <g class="compass-needle-intro"><g class="compass-needle" data-needle filter="url(#needleGlow)"><path d="M300 100 319 300 300 286 281 300Z" fill="url(#needleNorth)"/><path d="m300 500-19-200 19 14 19-14Z" fill="#6d858b" opacity=".9"/><circle cx="300" cy="300" r="13" fill="#172f38" stroke="#d7f48a" stroke-width="2"/><circle cx="300" cy="300" r="4" fill="#b8e04a"/></g></g>
             <path class="compass-reflection" d="M145 171c64-59 126-78 183-78" fill="none" stroke="#f2ecde" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
           </svg>
         </div></div>
