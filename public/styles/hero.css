@@ -27,6 +27,9 @@
 .compass-art { position: absolute; top: 40.5%; left: 51.5%; width: min(62vw, 96svh); height: auto; transform: translate(-50%, -50%); transform-style: preserve-3d; overflow: visible; filter: drop-shadow(0 35px 30px rgba(4,11,15,.38)); animation: compass-3d-turn 14s ease-in-out infinite; }
 .compass-ring--outer { transform-origin: 300px 300px; animation: compass-spin 48s linear infinite; }
 .compass-ring--inner { transform-origin: 300px 300px; animation: compass-spin-reverse 34s linear infinite; }
+.compass-sweep-group { transform-origin: 300px 300px; animation: compass-sweep 9s linear infinite; opacity: .26; mix-blend-mode: screen; }
+.compass-pulse { transform-origin: 300px 300px; animation: compass-pulse 5.5s ease-out infinite; }
+.compass-needle-intro { transform-origin: 300px 300px; }
 .compass-needle { transform-origin: 300px 300px; animation: needle-search 7.5s ease-in-out infinite; }
 .compass-reflection { animation: reflection-shift 8s ease-in-out infinite; }
 .hero-foreground { z-index: 4; }
@@ -66,6 +69,8 @@
 @keyframes compass-spin-reverse { to { transform: rotate(-360deg); } }
 @keyframes compass-3d-turn { 0%, 100% { transform: translate(-50%, -50%) perspective(1100px) rotateX(2deg) rotateY(-7deg) rotateZ(-.4deg); } 50% { transform: translate(-50%, -50%) perspective(1100px) rotateX(-3deg) rotateY(8deg) rotateZ(.5deg); } }
 @keyframes needle-search { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes compass-sweep { to { transform: rotate(360deg); } }
+@keyframes compass-pulse { 0% { opacity: 0; transform: scale(.9); } 18% { opacity: .5; } 100% { opacity: 0; transform: scale(1.16); } }
 @keyframes reflection-shift { 0%, 100% { opacity: .2; transform: translateX(0); } 50% { opacity: .55; transform: translateX(18px); } }
 @keyframes north-mark-spin { to { transform: rotate(360deg); } }
 @media (max-width: 900px) {
@@ -111,6 +116,6 @@
   .hero-sticky { position: relative; min-height: 100svh; }
   .hero-layer-outer { transform: none !important; }
   .hero-exit-wall { display: none; }
-  .compass-ring--outer, .compass-ring--inner, .compass-art, .compass-needle, .north-arrow-mark, .hero-particle, .compass-reflection { animation: none; }
+  .compass-ring--outer, .compass-ring--inner, .compass-sweep-group, .compass-pulse, .compass-art, .compass-needle, .north-arrow-mark, .hero-particle, .compass-reflection { animation: none; }
   .hero-ui { opacity: 1 !important; }
 }

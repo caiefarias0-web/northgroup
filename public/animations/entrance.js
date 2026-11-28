@@ -23,6 +23,8 @@ export async function initEntrance(scene) {
     .fromTo(scene.querySelector('.hero-topography .hero-layer-inner'), { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 1.4 }, .35)
     .fromTo(scene.querySelector('.hero-middleground .hero-layer-inner'), { autoAlpha: 0, yPercent: 10 }, { autoAlpha: 1, yPercent: 0, duration: 1.5 }, .55)
     .fromTo(scene.querySelector('.hero-compass-layer .hero-layer-inner'), { autoAlpha: 0, yPercent: 20, scale: .94 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 2.8, ease: 'power4.out' }, .62)
+    .fromTo(scene.querySelector('.compass-ring--outer'), { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'power2.out' }, .8)
+    .fromTo(scene.querySelector('.compass-needle-intro'), { rotation: -128, svgOrigin: '300 300' }, { rotation: 0, duration: 2.4, ease: 'elastic.out(1, .55)', clearProps: 'transform', svgOrigin: '300 300' }, .66)
     .fromTo(scene.querySelector('.hero-foreground .hero-layer-inner'), { autoAlpha: 0, yPercent: 14 }, { autoAlpha: 1, yPercent: 0, duration: 1.6 }, 1.45)
     .fromTo(scene.querySelector('.hero-lockup'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .8 }, 2.15)
     .fromTo(scene.querySelectorAll('.hero-letter'), { autoAlpha: 0, yPercent: 115 }, { autoAlpha: 1, yPercent: 0, duration: .62, stagger: .065, ease: 'power3.out' }, 2.25)
