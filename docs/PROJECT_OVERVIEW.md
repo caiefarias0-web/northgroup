@@ -8,7 +8,7 @@ Este documento resume o estado atual do repositório para consulta rápida de qu
 | --- | --- |
 | Nome | North Group — Technology & Strategy |
 | Tipo | Landing page institucional estática |
-| Domínio de demonstração | https://northgroup-jdt8vzvq.manus.space/ |
+| Domínio de demonstração | https://northgroup.vercel.app/ |
 | Contato integrado | Instagram `@northgroup.tech` via `https://ig.me/m/northgroup.tech` |
 | Repositório | https://github.com/caiefarias0-web/northgroup |
 | Visibilidade | Privado (conforme decisão do proprietário) |

@@ -27,7 +27,7 @@ Foram examinados todos os arquivos versionados do repositório (excluindo `node_
 
 - **`public/vendor/gsap.min.js`** é uma cópia local do GSAP 3.13 distribuída com o site. É um arquivo público de biblioteca, sem segredos. Vale avaliar se ainda é necessário, pois o `site-bootstrap.js` o carrega sob demanda e `package.json` também declara `gsap` como dependência.
 - **Dependências vulneráveis:** não foi executada uma auditoria automatizada (`npm audit`) nesta revisão. Recomenda-se rodar `npm audit --omit=dev` periodicamente e atualizar versões conforme necessário.
-- **URL provisória de deploy:** os metadados apontam para `northgroup-jdt8vzvq.manus.space`. Trata-se de uma URL pública de demonstração, não uma credencial. Ao trocar para um domínio definitivo, atualizar `index.html`, `sitemap.xml`, `robots.txt`, `manus-routes.json` e este documento.
+- **URL de deploy:** os metadados e arquivos SEO apontam para `https://northgroup.vercel.app/`, domínio de produção verificado na Vercel. Trata-se de uma URL pública, não uma credencial. Se o domínio mudar no futuro, atualizar `index.html`, `sitemap.xml`, `robots.txt`, `manus-routes.json`, `README.md` e este documento.
 
 ## Configuração de exemplo
 

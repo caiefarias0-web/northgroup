@@ -8,7 +8,7 @@
 
 Landing page institucional da **North Group**, uma empresa de tecnologia e estratégia que oferece automação com IA, dashboards, Excel inteligente, presença digital e design para redes sociais.
 
-> **Demonstração online:** https://northgroup-jdt8vzvq.manus.space/
+> **Demonstração online:** https://northgroup.vercel.app/
 
 ---
 
@@ -101,7 +101,7 @@ northgroup/
 
 ## Capturas de tela
 
-Ainda não há capturas de tela versionadas neste repositório. Quando forem adicionadas, devem ficar em `screenshots/` e ser referenciadas aqui. Enquanto isso, use a demonstração online: https://northgroup-jdt8vzvq.manus.space/
+Ainda não há capturas de tela versionadas neste repositório. Quando forem adicionadas, devem ficar em `screenshots/` e ser referenciadas aqui. Enquanto isso, use a demonstração online: https://northgroup.vercel.app/
 
 ## Instalação
 

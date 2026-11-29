@@ -5,4 +5,4 @@ Disallow: /manus-oauth/
 Disallow: /__manus/
 Disallow: /__system__/
 
-Sitemap: https://northgroup-jdt8vzvq.manus.space/sitemap.xml
+Sitemap: https://northgroup.vercel.app/sitemap.xml
